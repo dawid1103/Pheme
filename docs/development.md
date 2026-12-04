@@ -167,7 +167,9 @@ The outbox supports the databases its tests pass on (`docs/design.md`, "Supporte
   security updates still arrive. Neither are `Microsoft.Extensions.DependencyInjection` and
   `Microsoft.Extensions.Diagnostics` of `Pheme.UnitTests`: with transitive pinning a newer patch fails restore (NU1109).
   The ignore list goes by package name, so the example's `VersionOverride` of `Microsoft.EntityFrameworkCore.Relational`
-  is updated by hand.
+  is updated by hand. The other `Microsoft.AspNetCore.*`, `Microsoft.EntityFrameworkCore*`, `Microsoft.Extensions.*`
+  and `Npgsql*` packages get no major versions (11.x for `net10.0`): their major version follows the .NET release and
+  comes with a deliberate move of the target framework.
 - `ContinuousIntegrationBuild` is set from `GITHUB_ACTIONS`, so it also applies to `dotnet pack`.
 - Workflows have `contents: read` and `persist-credentials: false`; they write nothing to the repository.
 - `publish.yml`: a tag `v*` on a commit of `master` (checked, otherwise the run fails) tests, packs with the version

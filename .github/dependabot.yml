@@ -21,6 +21,16 @@ updates:
       # Microsoft.Extensions.DependencyInjection.Abstractions than the pinned 10.0.0 (NU1109).
       - dependency-name: Microsoft.Extensions.DependencyInjection
       - dependency-name: Microsoft.Extensions.Diagnostics
+      # The examples and tests stay on the band of the target framework (net10.0): a new major version of these
+      # follows the .NET release and comes with a deliberate move of the target framework, not a weekly pull request.
+      - dependency-name: Microsoft.AspNetCore.*
+        update-types: ["version-update:semver-major"]
+      - dependency-name: Microsoft.EntityFrameworkCore*
+        update-types: ["version-update:semver-major"]
+      - dependency-name: Microsoft.Extensions.*
+        update-types: ["version-update:semver-major"]
+      - dependency-name: Npgsql*
+        update-types: ["version-update:semver-major"]
     open-pull-requests-limit: 5
 
   - package-ecosystem: github-actions
